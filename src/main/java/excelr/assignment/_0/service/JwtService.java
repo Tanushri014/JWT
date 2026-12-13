@@ -17,7 +17,7 @@ public class JwtService {
 	
 	
 	private final SecretKey key = Keys.hmacShaKeyFor(
-		    Decoders.BASE64.decode("YOUR_BASE64_ENCODED_SECRET_KEY")
+		    Decoders.BASE64.decode("404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970")
 		);
 	
 	
