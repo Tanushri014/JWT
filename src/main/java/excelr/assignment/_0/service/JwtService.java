@@ -1,6 +1,8 @@
 package excelr.assignment._0.service;
 
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.function.Function;
 
 import javax.crypto.SecretKey;
@@ -23,9 +25,11 @@ public class JwtService {
 		);
 	
 	//generate token 
-	 public String generateToken(String username) {
-
-	        return Jwts.builder()
+	 public String generateToken(String username,String role) {
+Map<String,Object> claims=new HashMap<>();
+claims.put("role", role);
+return Jwts.builder()
+		.claims(claims)
 	                .subject(username)
 	                .issuedAt(new Date())
 	                .expiration(new Date(System.currentTimeMillis() + 3600000))

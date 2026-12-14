@@ -25,8 +25,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Autowired
     private JwtService jwtService;
 
-    @Autowired
-    private UserDetailsService userDetailsService1;
+  
     @Autowired
     private CustomUserDetailsService userDetailsService;
     @Override
@@ -54,7 +53,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 SecurityContextHolder.getContext().getAuthentication() == null) {
 
             UserDetails userDetails =
-                    userDetailsService1.loadUserByUsername(username);
+                    userDetailsService.loadUserByUsername(username);
 
             if (jwtService.validateToken(token)) {
 

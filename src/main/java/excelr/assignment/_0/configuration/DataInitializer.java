@@ -1,6 +1,5 @@
 package excelr.assignment._0.configuration;
 
-
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,14 +21,32 @@ public class DataInitializer implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
 
-        User u = new User();
+        // Create ADMIN user
+        if (userRepository.findByUserName("admin").isEmpty()) {
 
-        u.setUsername("tanushri");
+            User admin = new User();
 
-        u.setPassword(passwordEncoder.encode("12345"));
+            admin.setUserName("admin");
+            admin.setUserPassword(passwordEncoder.encode("admin123"));
+            admin.setRole("ROLE_ADMIN");
 
-        userRepository.save(u);
+            userRepository.save(admin);
 
-        System.out.println("Temporary user inserted successfully!");
+            System.out.println("Admin user created successfully!");
+        }
+
+        // Create NORMAL USER
+        if (userRepository.findByUserName("tanushri").isEmpty()) {
+
+            User user = new User();
+
+            user.setUserName("tanushri");
+            user.setUserPassword(passwordEncoder.encode("12345"));
+            user.setRole("ROLE_USER");
+
+            userRepository.save(user);
+
+            System.out.println("Normal user created successfully!");
+        }
     }
 }

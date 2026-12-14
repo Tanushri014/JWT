@@ -29,9 +29,12 @@ public class UserService {
 			
 			//user exists with this username existss 
 			//checlk password match
-			User u=userRepository.findByUsername(loginRequest.getUsername()).orElseThrow(()->new RuntimeException("user does not  exists"));
-			if(passwordEncoder.matches(loginRequest.getPassword(),u.getPassword())) {
-				String tk=jwtService.generateToken(loginRequest.getUsername());
+			User u=userRepository.findByUserName(loginRequest.getUsername()).orElseThrow(()->new RuntimeException("user does not  exists"));
+			
+			if(passwordEncoder.matches(loginRequest.getPassword(),u.getUserPassword())) {
+				
+				
+				String tk=jwtService.generateToken(u.getUserName(),u.getRole());
 				return tk;
 			}
 			//generate token and return it 
@@ -43,7 +46,7 @@ public class UserService {
 
 	public Optional<User> getUserDetails(String username) {
 		
-		return userRepository.findByUsername(username);
+		return userRepository.findByUserName(username);
 		
 	
 		
