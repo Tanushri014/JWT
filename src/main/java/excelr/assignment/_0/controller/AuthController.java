@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import excelr.assignment._0.dto.AuthResponse;
 import excelr.assignment._0.dto.LoginRequest;
+import excelr.assignment._0.dto.TokenResponse;
 import excelr.assignment._0.service.UserService;
 
 @RestController
@@ -16,10 +17,10 @@ public class AuthController {
 	@Autowired 
 	private UserService userService;
 	@PostMapping("/login")
-	public AuthResponse login(@RequestBody LoginRequest loginRequest) {
-		String token= userService.checkLogin(loginRequest);
+	public TokenResponse login(@RequestBody LoginRequest loginRequest) {
+		return userService.checkLogin(loginRequest);
 		
-		return new AuthResponse(token);
+		 
 	}
 
 }

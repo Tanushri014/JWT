@@ -31,10 +31,12 @@ public class SecurityConfig {
         )
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/login").permitAll()
-                .requestMatchers("/user/profile").authenticated()
-                .anyRequest().permitAll()
-            )
+            	    .requestMatchers("/login", "/refresh").permitAll()
+            	    .requestMatchers("/admin").hasAuthority("ROLE_ADMIN")
+            	    .requestMatchers("/user").hasAuthority("ROLE_USER")
+            	    .requestMatchers("/welcome", "/user/profile").authenticated()
+            	    .anyRequest().authenticated()
+            	)
 
             .formLogin(form -> form.disable())
             .httpBasic(basic -> basic.disable())

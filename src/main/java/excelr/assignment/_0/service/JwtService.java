@@ -25,17 +25,48 @@ public class JwtService {
 		);
 	
 	//generate token 
-	 public String generateToken(String username,String role) {
-Map<String,Object> claims=new HashMap<>();
-claims.put("role", role);
-return Jwts.builder()
-		.claims(claims)
-	                .subject(username)
-	                .issuedAt(new Date())
-	                .expiration(new Date(System.currentTimeMillis() + 3600000))
-	                .signWith(key)
-	                .compact();
-	    }
+	public String generateToken(String username, String role) {
+
+	    Map<String, Object> claims = new HashMap<>();
+
+	    claims.put("role", role);
+	    claims.put("tokenType", "access");
+
+	    return Jwts.builder()
+	            .claims(claims)
+	            .subject(username)
+	            .issuedAt(new Date())
+	            .expiration(new Date(System.currentTimeMillis() + 3600000))
+	            .signWith(key)
+	            .compact();
+	}
+	 
+	 //refresh token
+	 public String generateRefreshToken(String username) {
+
+		    return Jwts.builder()
+		            .subject(username)
+		            .claim("tokenType", "refresh")
+		            .issuedAt(new Date())
+		            .expiration(new Date(System.currentTimeMillis() + 7 * 24 * 60 * 60 * 1000L))
+		            .signWith(key)
+		            .compact();
+		}
+	 
+	 //validate refreshed token
+	 public boolean validateRefreshToken(String token) {
+
+		    try {
+
+		        Claims claims = extractAllClaims(token);
+
+		        return "refresh".equals(claims.get("tokenType", String.class));
+
+		    } catch (JwtException | IllegalArgumentException e) {
+
+		        return false;
+		    }
+		}
 	//method to validate the generated jwt token 
 	 public boolean validateToken(String token) {
 
