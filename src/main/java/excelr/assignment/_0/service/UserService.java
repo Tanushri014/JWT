@@ -1,5 +1,7 @@
 package excelr.assignment._0.service;
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -37,6 +39,15 @@ public class UserService {
 			throw new RuntimeException( "User with this username does not exists");
 		
 		
+	}
+
+	public Optional<User> getUserDetails(String username) {
+		
+		return userRepository.findByUsername(username);
+		
+	
+		
+//		return userRepository.findByUsername(username).orElseThrow(()->throw new RuntimeException("user with this  username not found"));
 	}
 
 }

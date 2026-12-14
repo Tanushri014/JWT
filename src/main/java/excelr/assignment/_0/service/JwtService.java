@@ -1,11 +1,13 @@
 package excelr.assignment._0.service;
 
 import java.util.Date;
+import java.util.function.Function;
 
 import javax.crypto.SecretKey;
 
 import org.springframework.stereotype.Service;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -20,7 +22,7 @@ public class JwtService {
 		    Decoders.BASE64.decode("404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970")
 		);
 	
-	
+	//generate token 
 	 public String generateToken(String username) {
 
 	        return Jwts.builder()
@@ -47,4 +49,37 @@ public class JwtService {
 	            return false;
 	        }
 	 }
+	 //extract all claims
+	 
+	 
+	 private Claims extractAllClaims(String token) {
+
+		    return Jwts.parser()
+		            .verifyWith(key)
+		            .build()
+		            .parseSignedClaims(token)
+		            .getPayload();
+		}
+	 
+	 
+//	 What does it do?
+//			 - Parses the JWT token.
+//			 - Verifies its signature using our secret key.
+//			 - Extracts all the claims (information) stored inside the token.
+	 
+	 
+	 //extract specific claim generic method
+	 public <T> T extractClaim(String token,Function<Claims,T> claimsResolver)
+	 {
+		 final Claims claims = extractAllClaims(token);
+
+		    return claimsResolver.apply(claims);
+		 
+	 }
+	 
+	 public String extractUsername(String token) {
+
+		    return extractClaim(token, Claims::getSubject);
+		}
+	 
 }
