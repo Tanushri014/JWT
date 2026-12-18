@@ -1,4 +1,4 @@
-package excelr.assignment._0.configuration;
+package jwt.basic.impl.configuration;
 
 
 

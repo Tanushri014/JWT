@@ -8,8 +8,8 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>excelr.assignment</groupId>
-	<artifactId>30</artifactId>
+	<groupId>jwt.basic</groupId>
+	<artifactId>impl</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name/>
 	<description/>
